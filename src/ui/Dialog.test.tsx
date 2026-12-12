@@ -92,22 +92,22 @@ it('stays open when a drag starts inside the dialog and ends on the backdrop', (
   expect(onClose).not.toHaveBeenCalled()
 })
 
-it('stays open when clicked inside the dialog padding box', () => {
+it('closes when a click lands on the empty area inside a full-window dialog', () => {
   const onClose = vi.fn()
   render(
     <AnimatePresence>
-      <Dialog labelledBy="padding-title" onClose={onClose} className="p-5">
-        <h2 id="padding-title">内边距弹窗</h2>
+      <Dialog labelledBy="preview-title" onClose={onClose} className="size-full max-h-none max-w-none">
+        <h2 id="preview-title">图片预览</h2>
       </Dialog>
     </AnimatePresence>,
   )
-  const dialog = screen.getByRole('dialog', { name: '内边距弹窗' })
+  const dialog = screen.getByRole('dialog', { name: '图片预览' })
   vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue(DIALOG_RECT)
 
   fireEvent.pointerDown(dialog, { button: 0, clientX: 105, clientY: 105 })
   fireEvent.click(dialog, { clientX: 105, clientY: 105 })
 
-  expect(onClose).not.toHaveBeenCalled()
+  expect(onClose).toHaveBeenCalledTimes(1)
 })
 
 it('closes when a click starts and ends on the backdrop outside the dialog box', () => {
